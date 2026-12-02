@@ -16,7 +16,7 @@ function drawGoogle(){const el=$("#gbtn");if(!el||!GOOGLE_CLIENT_ID)return;
  s.onload=()=>{gLoad=2;drawGoogle()};s.onerror=()=>{gLoad=0};document.head.appendChild(s)}
 function authBody(){
  const e=auth.err?`<div class="bad" style="margin-top:8px">${esc(auth.err)}</div>`:"";
- const back=`<button class="btn ghost sm" data-act="am" data-v="" style="margin-bottom:10px">\u2039 Kembali</button>`;
+ const back=`<button class="btn ghost sm" data-act="am" data-v="" style="display:block;margin-bottom:10px">\u2039 Kembali</button>`;
  if(auth.mode==="email"){
   if(auth.step===2)return back+`<b>Masukkan kode</b><div class="mute">Kami mengirim kode 6 angka ke <b>${esc(auth.email)}</b>. Cek juga folder spam.</div><input id="akd" inputmode="tel" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="margin-top:10px;letter-spacing:4px;text-align:center;font-size:20px">${e}<button class="btn w" data-act="verifemail">Verifikasi dan masuk</button>`;
   return back+`<b>Masuk dengan email</b><div class="mute">Kami kirim kode ke emailmu. Tanpa kata sandi.</div><label for="aemail">Email</label><input id="aemail" type="email" autocomplete="email" value="${esc(auth.email)}" placeholder="nama@email.com">${e}<button class="btn w" data-act="kirimkode" ${auth.busy?"disabled":""}>${auth.busy?"Mengirim\u2026":"Kirim kode"}</button>`}
