@@ -55,7 +55,7 @@ document.addEventListener("click",e=>{
   const p={id:sheet.id||Date.now(),nama,harga,modal};if(sheet.id)S.produk[S.produk.findIndex(x=>x.id===sheet.id)]=p;else S.produk.push(p);sv();sheet=null;render()}
  else if(a==="pdel"){if(confirm("Hapus produk ini? Pesanan lama tetap tersimpan.")){S.produk=S.produk.filter(x=>x.id!==id);sv();render()}}
  else if(a==="csv"){if(tier()!=="pro"){openUp("pro","Ekspor CSV tersedia di paket Pro.");return}csv()}
- else if(a==="json"){dl("nyemil-cadangan-"+today()+".json",JSON.stringify({app:"nyemil-lokal",v:1,data:S}),"application/json")}
+ else if(a==="json"){dl("camilan-cadangan-"+today()+".json",JSON.stringify({app:"nyemil-lokal",v:1,data:S}),"application/json")}
  else if(a==="restore"){const f=$("#rf");if(f)f.click()}
 });
 document.addEventListener("input",e=>{const t=e.target;

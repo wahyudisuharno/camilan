@@ -1,4 +1,4 @@
-/* ===== Pengaturan Nyemil: cukup ubah file ini ===== */
+/* ===== Pengaturan Camilan: cukup ubah file ini ===== */
 const LICENSE_URL="https://script.google.com/macros/s/AKfycbwuTRN0YPwbq9kixvUdPssmdoOz2nddexNPvjp4mmXizJTaAU70bRIWEBN-r3CLAEkbjw/exec"; /* URL web app Apps Script; kosong = tanpa kunci akses */
 const GOOGLE_CLIENT_ID=""; /* OAuth Client ID (Web) dari Google Cloud Console; kosong = tombol Google disembunyikan */
 const WA_NUMBER="6287738215552"; /* nomor WhatsApp untuk konsultasi dan konfirmasi pembayaran */

@@ -54,7 +54,7 @@ function laporanHtml(){
 }
 function render(){const a=$("#app");
  if(!lic||!lic.ok){a.innerHTML=gateHtml();drawGoogle();return}
- if(!S.usaha){a.innerHTML=`<div class="top"><h1>Nyemil</h1></div><p class="mute">Catat pesanan jajanan pasar, rencana produksi, dan tagihan. Semua data tersimpan di HP kamu, tanpa akun.</p><div class="card"><label for="un">Nama usaha</label><input id="un" placeholder="Contoh: Jajan Bu Rini"><button class="btn w" data-act="mulai">Mulai</button></div>`;return}
+ if(!S.usaha){a.innerHTML=`<div class="top"><h1>Camilan</h1></div><p class="mute">Catat pesanan jajanan pasar, rencana produksi, dan tagihan. Semua data tersimpan di HP kamu, tanpa akun.</p><div class="card"><label for="un">Nama usaha</label><input id="un" placeholder="Contoh: Jajan Bu Rini"><button class="btn w" data-act="mulai">Mulai</button></div>`;return}
  const h={pesanan:pesananHtml,produksi:produksiHtml,pelanggan:pelangganHtml,produk:produkHtml,laporan:laporanHtml}[tab]();
  a.innerHTML=`<div class="top"><h1>${esc(S.usaha)}</h1><span class="mute">${tgl(today())}</span></div>`+licBar()+h
   +(tab==="pesanan"?`<button class="fab" data-act="onew">+ Pesanan</button>`:"")
@@ -81,7 +81,7 @@ function sheetHtml(){const s=sheet;
 }
 function invHtml(){const o=inv;
  return`<div class="sheet" data-act="invclose"><div data-stop class="inv"><div class="row noprint"><h2>Invoice</h2><button class="x" data-act="invclose" aria-label="Tutup">×</button></div>
- <h2 style="margin-top:6px">${esc(S.usaha)}</h2><div class="mute">Invoice NYM-${String(o.id).slice(-6)} · ${tgl(today())}</div>
+ <h2 style="margin-top:6px">${esc(S.usaha)}</h2><div class="mute">Invoice CML-${String(o.id).slice(-6)} · ${tgl(today())}</div>
  <div style="margin-top:8px">Kepada: <b>${esc(o.nama)}</b>${o.wa?` (${esc(o.wa)})`:""}<br>Diambil: ${jadwal(o)}</div>
  <table><tr><th>Item</th><th>Jml</th><th>Subtotal</th></tr>${o.items.map(i=>`<tr><td>${esc(i.nama)}<div class="mute">${rp(i.harga)}</div></td><td>${i.qty}</td><td>${rp(i.harga*i.qty)}</td></tr>`).join("")}</table>
  <div class="row"><span>Total</span><b>${rp(tot(o))}</b></div><div class="row"><span>Sudah dibayar</span><span>${rp(o.dibayar||0)}</span></div><div class="row"><b>Sisa</b><b class="${sisa(o)>0?"bad":"good"}">${rp(sisa(o))}</b></div>
